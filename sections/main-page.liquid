@@ -1,0 +1,15 @@
+<section class="section-pad" style="padding-top:calc(var(--header-height) + 48px);">
+  <div class="container" style="max-width:840px;">
+    <h1 class="h2" style="margin-bottom:28px;">{{ page.title | escape }}</h1>
+    <div style="color:var(--color-text-muted);line-height:1.8;">
+      {{ page.content }}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page Content",
+  "settings": []
+}
+{% endschema %}

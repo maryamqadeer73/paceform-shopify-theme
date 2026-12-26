@@ -1,0 +1,32 @@
+<section class="section-pad" style="padding-top:calc(var(--header-height) + 48px);">
+  <div class="container">
+    <h1 class="h2" style="margin-bottom:40px;">Collections</h1>
+    <div class="products-grid-3">
+      {%- for collection in collections -%}
+        <article class="product-card">
+          <a href="{{ collection.url }}" class="product-card-media">
+            <div class="product-card-circle-bg"></div>
+            {%- if collection.featured_image -%}
+              <img class="product-card-img" src="{{ collection.featured_image | image_url: width: 800 }}" alt="{{ collection.title | escape }}" loading="lazy">
+            {%- else -%}
+              <img class="product-card-img" src="{{ 'shoe-hero-placeholder.svg' | asset_url }}" alt="{{ collection.title | escape }}" loading="lazy">
+            {%- endif -%}
+          </a>
+          <div class="product-card-meta">
+            <div class="product-card-bottom">
+              <a href="{{ collection.url }}" class="product-card-title">{{ collection.title | escape }}</a>
+              <span style="font-size:0.85rem;color:var(--color-text-muted);">{{ collection.all_products_count }} items</span>
+            </div>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections List",
+  "settings": []
+}
+{% endschema %}

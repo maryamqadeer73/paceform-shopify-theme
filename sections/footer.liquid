@@ -1,0 +1,145 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="{{ routes.root_url }}" class="header-logo" style="color:var(--color-white);">
+          {%- if section.settings.logo != blank -%}
+            <img src="{{ section.settings.logo | image_url: width: 280 }}" alt="{{ shop.name | escape }}">
+          {%- else -%}
+            <span>{{ section.settings.brand_name | default: shop.name | escape }}</span>
+          {%- endif -%}
+        </a>
+        {%- if section.settings.tagline != blank -%}
+          <p class="footer-brand-desc">{{ section.settings.tagline | escape }}</p>
+        {%- endif -%}
+        {% render 'social-icons' %}
+      </div>
+
+      <div>
+        <div class="footer-col-title">{{ section.settings.nav_heading | default: 'Navigation' | escape }}</div>
+        <ul class="footer-links">
+          {%- if section.settings.nav_menu != blank -%}
+            {%- for link in section.settings.nav_menu.links -%}
+              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          {%- else -%}
+            <li><a href="{{ routes.root_url }}">Home</a></li>
+            <li><a href="{{ routes.all_products_collection_url }}">Shop</a></li>
+            <li><a href="{{ routes.collections_url }}">Products</a></li>
+            <li><a href="#brand-story">About</a></li>
+            <li><a href="/pages/contact">Contact</a></li>
+          {%- endif -%}
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">{{ section.settings.support_heading | default: 'Customer Support' | escape }}</div>
+        <ul class="footer-links">
+          {%- if section.settings.support_menu != blank -%}
+            {%- for link in section.settings.support_menu.links -%}
+              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          {%- else -%}
+            <li><a href="/policies/shipping-policy">Shipping & Returns</a></li>
+            <li><a href="/policies/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/policies/terms-of-service">Terms & Conditions</a></li>
+            <li><a href="/pages/contact">Support Center</a></li>
+          {%- endif -%}
+        </ul>
+      </div>
+
+      <div>
+        {%- if section.settings.show_newsletter -%}
+          <div class="footer-col-title">Newsletter</div>
+          <p style="font-size:0.88rem;color:rgba(233,240,245,0.72);margin-bottom:14px;">
+            Join for early drop access and product releases.
+          </p>
+          {% form 'customer', id: 'FooterNewsletter' %}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <div style="display:flex;gap:8px;">
+              <input
+                type="email"
+                name="contact[email]"
+                placeholder="Email address"
+                required
+                style="flex:1;height:44px;padding:0 16px;border-radius:9999px;border:1px solid var(--color-border-dark);background:rgba(255,255,255,0.06);color:var(--color-white);font-size:0.88rem;"
+              >
+              <button type="submit" class="btn btn-light btn-sm">Join</button>
+            </div>
+          {% endform %}
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. All rights reserved.</div>
+
+      {%- if section.settings.show_payment_icons -%}
+        <div class="payment-icons">
+          {%- for type in shop.enabled_payment_types -%}
+            {{ type | payment_type_svg_tag: class: 'payment-icon-svg' }}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Footer logo"
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand name fallback",
+      "default": "PACEFORM"
+    },
+    {
+      "type": "textarea",
+      "id": "tagline",
+      "label": "Brand tagline",
+      "default": "Engineered for movement. Designed for everyday performance."
+    },
+    {
+      "type": "text",
+      "id": "nav_heading",
+      "label": "Navigation column heading",
+      "default": "Explore"
+    },
+    {
+      "type": "link_list",
+      "id": "nav_menu",
+      "label": "Navigation links"
+    },
+    {
+      "type": "text",
+      "id": "support_heading",
+      "label": "Support column heading",
+      "default": "Support"
+    },
+    {
+      "type": "link_list",
+      "id": "support_menu",
+      "label": "Support & policy links"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "Show newsletter form",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show payment method icons",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

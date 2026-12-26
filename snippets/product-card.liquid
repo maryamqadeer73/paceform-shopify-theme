@@ -1,0 +1,74 @@
+{%- comment -%}
+  Renders a product card with circular soft background, wishlist toggle, and quick shop.
+  Accepts:
+  - product: {Object} Shopify Product
+  - circle_bg: {String} Optional custom radial background color
+{%- endcomment -%}
+
+{%- liquid
+  assign first_variant = product.selected_or_first_available_variant
+  assign color_name = ''
+  for option in product.options_with_values
+    assign opt_down = option.name | downcase
+    if opt_down == 'color' or opt_down == 'colour'
+      assign color_name = option.selected_value | default: option.values.first
+    endif
+  endfor
+-%}
+
+<article class="product-card reveal-on-scroll">
+  <div class="product-card-media">
+    <div class="product-card-circle-bg" {% if circle_bg != blank %}style="background:{{ circle_bg }};"{% endif %}></div>
+
+    <button
+      type="button"
+      class="product-card-wishlist"
+      data-wishlist-handle="{{ product.handle }}"
+      aria-label="Save {{ product.title | escape }} to wishlist"
+    >
+      {% render 'icon', name: 'heart' %}
+    </button>
+
+    <a href="{{ product.url }}" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;">
+      {%- if product.featured_media -%}
+        <img
+          class="product-card-img"
+          src="{{ product.featured_media | image_url: width: 900 }}"
+          srcset="{{ product.featured_media | image_url: width: 450 }} 450w, {{ product.featured_media | image_url: width: 900 }} 900w"
+          sizes="(max-width: 600px) 90vw, (max-width: 960px) 45vw, 30vw"
+          alt="{{ product.featured_media.alt | default: product.title | escape }}"
+          loading="lazy"
+          width="{{ product.featured_media.width }}"
+          height="{{ product.featured_media.height }}"
+        >
+      {%- else -%}
+        <img
+          class="product-card-img"
+          src="{{ 'shoe-hero-placeholder.svg' | asset_url }}"
+          alt="{{ product.title | escape }}"
+          loading="lazy"
+        >
+      {%- endif -%}
+    </a>
+
+    {%- if product.available -%}
+      <button
+        type="button"
+        class="btn btn-primary btn-sm product-card-quickshop"
+        data-quick-shop-url="{{ product.url }}"
+      >
+        {{ 'products.product.quick_shop' | t }}
+      </button>
+    {%- endif -%}
+  </div>
+
+  <div class="product-card-meta">
+    {%- if color_name != blank -%}
+      <span class="product-card-color">{{ color_name }}</span>
+    {%- endif -%}
+    <div class="product-card-bottom">
+      <a href="{{ product.url }}" class="product-card-title">{{ product.title }}</a>
+      <span class="product-card-price">{% render 'price', product: product, use_variant: true %}</span>
+    </div>
+  </div>
+</article>

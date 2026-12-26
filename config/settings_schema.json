@@ -1,0 +1,182 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "PACEFORM",
+    "theme_version": "1.0.0",
+    "theme_author": "PACEFORM Studio",
+    "theme_documentation_url": "https://help.shopify.com/en/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Brand Palette"
+      },
+      {
+        "type": "color",
+        "id": "color_navy",
+        "label": "Deep Navy",
+        "default": "#080D20"
+      },
+      {
+        "type": "color",
+        "id": "color_dark_bg",
+        "label": "Dark Background",
+        "default": "#050711"
+      },
+      {
+        "type": "color",
+        "id": "color_white",
+        "label": "White",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_light_grey",
+        "label": "Light Grey",
+        "default": "#F5F5F5"
+      },
+      {
+        "type": "color",
+        "id": "color_text_black",
+        "label": "Text Black",
+        "default": "#171717"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Accent Ice",
+        "default": "#E9F0F5"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "type_header_font",
+        "default": "dm_sans_n7",
+        "label": "Heading font",
+        "info": "Selecting a different font can affect the speed of your store."
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "default": "inter_n4",
+        "label": "Body font",
+        "info": "Selecting a different font can affect the speed of your store."
+      },
+      {
+        "type": "range",
+        "id": "heading_scale",
+        "min": 85,
+        "max": 120,
+        "step": 5,
+        "unit": "%",
+        "label": "Heading scale",
+        "default": 100
+      }
+    ]
+  },
+  {
+    "name": "Layout & Animations",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "min": 1100,
+        "max": 1600,
+        "step": 40,
+        "unit": "px",
+        "label": "Maximum page width",
+        "default": 1400
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_animations",
+        "label": "Enable scroll & cinematic animations",
+        "default": true,
+        "info": "Automatically respects user prefers-reduced-motion settings."
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_smooth_scroll",
+        "label": "Enable smooth scrolling",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Cart & Shopping",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart type",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "Slide-out drawer"
+          },
+          {
+            "value": "page",
+            "label": "Cart page"
+          }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping threshold ($)",
+        "default": 100,
+        "info": "Used for the cart drawer progress bar. Set to 0 to disable."
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_predictive_search",
+        "label": "Enable predictive search",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_instagram_link",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok_link",
+        "label": "TikTok URL"
+      },
+      {
+        "type": "url",
+        "id": "social_youtube_link",
+        "label": "YouTube URL"
+      },
+      {
+        "type": "url",
+        "id": "social_x_link",
+        "label": "X (Twitter) URL"
+      }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon image",
+        "info": "Will be scaled down to 32 x 32px"
+      }
+    ]
+  }
+]

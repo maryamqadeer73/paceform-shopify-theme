@@ -1,0 +1,168 @@
+{%- if section.settings.show_section -%}
+  <section
+    class="interactive-features section-pad"
+    style="background-color:{{ section.settings.bg_color }};"
+    data-feature-showcase
+  >
+    <div class="container">
+      <div class="section-header-split reveal-on-scroll">
+        <div>
+          {%- if section.settings.eyebrow != blank -%}
+            <span class="eyebrow" style="color:var(--color-text-muted);margin-bottom:12px;">{{ section.settings.eyebrow | escape }}</span>
+          {%- endif -%}
+          <h2 class="h2">{{ section.settings.heading | escape }}</h2>
+        </div>
+        {%- if section.settings.description != blank -%}
+          <p class="section-desc">{{ section.settings.description | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="features-layout">
+        <div class="features-visual-stage reveal-on-scroll">
+          {%- for block in section.blocks -%}
+            <div
+              class="feature-visual-circle {% if forloop.first %}is-active{% endif %}"
+              data-feature-visual="{{ forloop.index0 }}"
+            >
+              {%- if block.settings.image != blank -%}
+                <img
+                  src="{{ block.settings.image | image_url: width: 1000 }}"
+                  alt="{{ block.settings.image.alt | default: block.settings.title | escape }}"
+                  loading="lazy"
+                >
+              {%- else -%}
+                <img
+                  src="{{ 'shoe-hero-placeholder.svg' | asset_url }}"
+                  alt="{{ block.settings.title | escape }}"
+                  loading="lazy"
+                  style="object-fit:contain;padding:32px;"
+                >
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <div class="features-list reveal-on-scroll">
+          {%- for block in section.blocks -%}
+            <div
+              class="feature-item {% if forloop.first %}is-active{% endif %}"
+              data-feature-index="{{ forloop.index0 }}"
+              {{ block.shopify_attributes }}
+            >
+              <div class="feature-item-header">
+                <span class="feature-num">{{ block.settings.number | escape }}</span>
+                <h3 class="feature-title">{{ block.settings.title | escape }}</h3>
+              </div>
+              <div class="feature-body">
+                <div class="feature-body-inner">
+                  <p>{{ block.settings.description | escape }}</p>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Interactive Features",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_section",
+      "label": "Show section",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "ENGINEERING"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "DESIGNED FROM THE GROUND UP."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Every millimeter is tuned for airflow, rebound, and multi-surface grip."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Feature number",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Breathable upper"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Single-layer engineered monofilament mesh adapts to your foot while maximizing thermal release at high tempo."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Close-up feature image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Interactive Features",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "number": "01",
+            "title": "Breathable upper",
+            "description": "Single-layer engineered monofilament mesh adapts to your foot while maximizing thermal release at high tempo."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "number": "02",
+            "title": "Lightweight cushioning",
+            "description": "Nitrogen-infused supercritical foam delivers 84% energy return without adding bulk or sacrificing stability."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "number": "03",
+            "title": "Traction outsole",
+            "description": "Micro-lugged high-abrasion rubber geometry grips wet asphalt and track surfaces with zero slip."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

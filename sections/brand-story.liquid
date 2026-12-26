@@ -1,0 +1,93 @@
+{%- if section.settings.show_section -%}
+  <section
+    id="brand-story"
+    class="brand-story section-pad"
+    style="background-color:{{ section.settings.bg_color }};"
+  >
+    <div class="container">
+      <div class="section-header-split reveal-on-scroll">
+        <div>
+          {%- if section.settings.eyebrow != blank -%}
+            <span class="eyebrow" style="color:var(--color-text-muted);margin-bottom:12px;">{{ section.settings.eyebrow | escape }}</span>
+          {%- endif -%}
+          <h2 class="h2">{{ section.settings.heading | escape }}</h2>
+        </div>
+
+        {%- if section.settings.description != blank -%}
+          <p class="section-desc">{{ section.settings.description | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="brand-story-media reveal-on-scroll">
+        {%- if section.settings.video != blank -%}
+          {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true }}
+        {%- elsif section.settings.image != blank -%}
+          <img
+            src="{{ section.settings.image | image_url: width: 1800 }}"
+            srcset="{{ section.settings.image | image_url: width: 900 }} 900w, {{ section.settings.image | image_url: width: 1600 }} 1600w"
+            sizes="(max-width: 768px) 95vw, 90vw"
+            alt="{{ section.settings.image.alt | default: section.settings.heading | escape }}"
+            loading="lazy"
+          >
+        {%- else -%}
+          <div style="width:100%;height:100%;background:radial-gradient(circle at 35% 40%, #17244d 0%, #080D20 60%, #050711 100%);display:flex;align-items:center;justify-content:center;padding:40px;">
+            <img src="{{ 'shoe-hero-placeholder.svg' | asset_url }}" alt="{{ section.settings.heading | escape }}" style="max-height:75%;opacity:0.9;">
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Brand Story",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_section",
+      "label": "Show section",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "OUR PHILOSOPHY"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "BUILT FOR EVERY MOVE."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Brand story text",
+      "default": "We strip away excess weight and visual noise to leave only what propels you forward. Tested on wet city asphalt, dawn tracks, and long-haul miles."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Lifestyle image"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Optional lifestyle video"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand Story"
+    }
+  ]
+}
+{% endschema %}

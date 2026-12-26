@@ -1,0 +1,92 @@
+{%- paginate collection.products by 12 -%}
+<section class="section-pad" style="padding-top:calc(var(--header-height) + 48px);">
+  <div class="container">
+    <div class="section-header-split">
+      <div>
+        <span class="eyebrow" style="color:var(--color-text-muted);margin-bottom:10px;">COLLECTION</span>
+        <h1 class="h2">{{ collection.title | escape }}</h1>
+        {%- if collection.description != blank -%}
+          <p class="section-desc" style="margin-top:12px;">{{ collection.description | strip_html }}</p>
+        {%- endif -%}
+      </div>
+
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <span style="font-size:0.85rem;color:var(--color-text-muted);">
+          {{ 'collections.general.product_count' | t: count: collection.products_count }}
+        </span>
+
+        <label for="CollectionSort" class="visually-hidden">{{ 'collections.general.sort_by' | t }}</label>
+        <select
+          id="CollectionSort"
+          data-collection-sort
+          class="newsletter-input"
+          style="height:44px;border-radius:9999px;padding:0 18px;font-size:0.85rem;"
+        >
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.value | escape }}" {% if option.value == collection.sort_by %}selected{% endif %}>
+              {{ option.name | escape }}
+            </option>
+          {%- endfor -%}
+        </select>
+      </div>
+    </div>
+
+    {%- if collection.filters.size > 0 -%}
+      <form method="get" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:32px;padding:16px 20px;background:var(--color-light-grey);border-radius:var(--radius-md);">
+        {%- for filter in collection.filters -%}
+          <details style="position:relative;">
+            <summary style="cursor:pointer;font-size:0.85rem;font-weight:600;padding:8px 14px;background:var(--color-white);border-radius:9999px;">
+              {{ filter.label | escape }}
+            </summary>
+            <div style="position:absolute;top:110%;left:0;z-index:20;min-width:220px;background:var(--color-white);border-radius:var(--radius-md);padding:14px;box-shadow:0 16px 40px rgba(0,0,0,0.12);">
+              {%- for value in filter.values -%}
+                <label style="display:flex;align-items:center;gap:8px;padding:5px 0;font-size:0.85rem;cursor:pointer;">
+                  <input
+                    type="checkbox"
+                    name="{{ value.param_name }}"
+                    value="{{ value.value | escape }}"
+                    {% if value.active %}checked{% endif %}
+                    onchange="this.form.submit()"
+                  >
+                  <span>{{ value.label | escape }} ({{ value.count }})</span>
+                </label>
+              {%- endfor -%}
+            </div>
+          </details>
+        {%- endfor -%}
+        <a href="{{ collection.url }}" style="font-size:0.82rem;text-decoration:underline;margin-left:auto;">
+          {{ 'collections.general.clear_filters' | t }}
+        </a>
+      </form>
+    {%- endif -%}
+
+    {%- if collection.products.size > 0 -%}
+      <div class="products-grid-3">
+        {%- for product in collection.products -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <p style="padding:48px 0;color:var(--color-text-muted);">{{ 'collections.general.no_matches' | t }}</p>
+    {%- endif -%}
+
+    {%- if paginate.pages > 1 -%}
+      <nav aria-label="{{ 'general.pagination.label' | t }}" style="display:flex;justify-content:center;gap:12px;margin-top:56px;">
+        {%- if paginate.previous -%}
+          <a href="{{ paginate.previous.url }}" class="btn btn-outline btn-sm">{{ 'general.pagination.previous' | t }}</a>
+        {%- endif -%}
+        {%- if paginate.next -%}
+          <a href="{{ paginate.next.url }}" class="btn btn-primary btn-sm">{{ 'general.pagination.next' | t }}</a>
+        {%- endif -%}
+      </nav>
+    {%- endif -%}
+  </div>
+</section>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Collection Grid",
+  "settings": []
+}
+{% endschema %}

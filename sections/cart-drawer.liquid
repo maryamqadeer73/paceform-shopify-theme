@@ -1,0 +1,120 @@
+<div id="cart-drawer" class="drawer-panel" role="dialog" aria-modal="true" aria-label="{{ 'cart.general.title' | t }}" aria-hidden="true">
+  <div class="drawer-header">
+    <h2 class="h4">{{ 'cart.general.title' | t }} ({{ cart.item_count }})</h2>
+    <button type="button" class="header-icon-btn" data-close-overlay aria-label="{{ 'accessibility.close' | t }}">
+      {% render 'icon', name: 'close' %}
+    </button>
+  </div>
+
+  <div class="drawer-body">
+    {%- if settings.free_shipping_threshold > 0 -%}
+      {%- assign threshold_cents = settings.free_shipping_threshold | times: 100 -%}
+      {%- assign pct = cart.total_price | times: 100 | divided_by: threshold_cents -%}
+      {%- if pct > 100 -%}{%- assign pct = 100 -%}{%- endif -%}
+      <div
+        class="shipping-progress"
+        data-shipping-progress
+        data-unlocked-text="{{ 'cart.general.free_shipping_unlocked' | t }}"
+        data-remaining-text="{{ 'cart.general.free_shipping_remaining' | t }}"
+      >
+        <div data-shipping-text>
+          {%- if cart.total_price >= threshold_cents -%}
+            {{ 'cart.general.free_shipping_unlocked' | t }}
+          {%- else -%}
+            {%- assign remaining_cents = threshold_cents | minus: cart.total_price -%}
+            {%- assign remaining_money = remaining_cents | money -%}
+            {{ 'cart.general.free_shipping_remaining' | t: amount: remaining_money }}
+          {%- endif -%}
+        </div>
+        <div class="shipping-progress-track">
+          <div class="shipping-progress-fill" style="width:{{ pct }}%;"></div>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if cart.item_count == 0 -%}
+      <div style="text-align:center;padding:48px 16px;">
+        <p style="color:var(--color-text-muted);margin-bottom:24px;">{{ 'cart.general.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn-primary btn-sm">
+          {{ 'cart.general.continue_shopping' | t }}
+        </a>
+      </div>
+    {%- else -%}
+      <div>
+        {%- for item in cart.items -%}
+          <div class="cart-item">
+            <img
+              class="cart-item-img"
+              src="{% if item.image %}{{ item.image | image_url: width: 240 }}{% else %}{{ 'shoe-hero-placeholder.svg' | asset_url }}{% endif %}"
+              alt="{{ item.title | escape }}"
+              loading="lazy"
+            >
+            <div style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+              <div style="display:flex;justify-content:space-between;gap:12px;">
+                <div>
+                  <a href="{{ item.url }}" style="font-weight:700;font-size:0.95rem;">{{ item.product.title | escape }}</a>
+                  {%- unless item.product.has_only_default_variant -%}
+                    <div style="font-size:0.8rem;color:var(--color-text-muted);">{{ item.variant.title | escape }}</div>
+                  {%- endunless -%}
+                </div>
+                <span style="font-weight:600;font-size:0.92rem;">{{ item.final_line_price | money }}</span>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <div class="qty-stepper">
+                  <button
+                    type="button"
+                    data-cart-change
+                    data-key="{{ item.key }}"
+                    data-qty="{{ item.quantity | minus: 1 }}"
+                    aria-label="Decrease quantity"
+                  >-</button>
+                  <span>{{ item.quantity }}</span>
+                  <button
+                    type="button"
+                    data-cart-change
+                    data-key="{{ item.key }}"
+                    data-qty="{{ item.quantity | plus: 1 }}"
+                    aria-label="Increase quantity"
+                  >+</button>
+                </div>
+
+                <button
+                  type="button"
+                  data-cart-change
+                  data-key="{{ item.key }}"
+                  data-qty="0"
+                  style="font-size:0.78rem;color:var(--color-text-muted);text-decoration:underline;"
+                >
+                  {{ 'cart.general.remove' | t }}
+                </button>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if cart.item_count > 0 -%}
+    <div class="drawer-footer">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
+        <span style="font-weight:600;">{{ 'cart.general.subtotal' | t }}</span>
+        <span style="font-family:var(--font-heading);font-size:1.25rem;font-weight:700;">{{ cart.total_price | money }}</span>
+      </div>
+      <p style="font-size:0.78rem;color:var(--color-text-muted);margin-bottom:16px;">{{ 'cart.general.taxes_and_shipping' | t }}</p>
+      <form action="{{ routes.cart_url }}" method="post">
+        <button type="submit" name="checkout" class="btn btn-primary btn-full">
+          {{ 'cart.general.checkout' | t }}
+        </button>
+      </form>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Cart Drawer",
+  "settings": []
+}
+{% endschema %}

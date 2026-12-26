@@ -1,0 +1,276 @@
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+
+<section
+  class="section-pad"
+  style="padding-top:calc(var(--header-height) + 40px);"
+  data-product-container
+  data-update-url="true"
+  data-current-product-handle="{{ product.handle }}"
+>
+  <div class="container">
+    <div class="pdp-layout">
+      {%- comment -%} Left: Gallery & Video {%- endcomment -%}
+      <div class="pdp-gallery">
+        <div class="pdp-main-media" data-pdp-zoom-box title="Click to zoom">
+          {%- if product.featured_media != blank -%}
+            <img
+              data-pdp-main-img
+              src="{{ current_variant.featured_media | default: product.featured_media | image_url: width: 1400 }}"
+              alt="{{ product.featured_media.alt | default: product.title | escape }}"
+            >
+          {%- else -%}
+            <img data-pdp-main-img src="{{ 'shoe-hero-placeholder.svg' | asset_url }}" alt="{{ product.title | escape }}">
+          {%- endif -%}
+        </div>
+
+        {%- if product.media.size > 1 -%}
+          <div class="pdp-thumbs">
+            {%- for media in product.media -%}
+              {%- if media.media_type == 'image' -%}
+                <button
+                  type="button"
+                  class="pdp-thumb-btn {% if forloop.first %}is-active{% endif %}"
+                  data-pdp-thumb
+                  data-full-src="{{ media | image_url: width: 1400 }}"
+                  aria-label="View image {{ forloop.index }}"
+                >
+                  <img src="{{ media | image_url: width: 240 }}" alt="{{ media.alt | default: product.title | escape }}" loading="lazy">
+                </button>
+              {%- elsif media.media_type == 'video' -%}
+                <div style="grid-column:1 / -1;border-radius:var(--radius-md);overflow:hidden;margin-top:8px;">
+                  {{ media | video_tag: controls: true, muted: true, style: 'width:100%;border-radius:var(--radius-md);' }}
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%} Right: Product Info & Variant Form {%- endcomment -%}
+      <div class="pdp-info-sticky">
+        <div>
+          {%- if product.vendor != blank -%}
+            <span class="eyebrow" style="color:var(--color-text-muted);margin-bottom:8px;">{{ product.vendor | escape }}</span>
+          {%- endif -%}
+          <h1 class="h2">{{ product.title | escape }}</h1>
+        </div>
+
+        <div style="font-family:var(--font-heading);font-size:1.5rem;font-weight:700;">
+          {% render 'price', product: product, use_variant: true %}
+        </div>
+
+        {%- if product.description != blank -%}
+          <div style="color:var(--color-text-muted);font-size:0.96rem;line-height:1.65;">
+            {{ product.description | strip_html | truncate: 240 }}
+          </div>
+        {%- endif -%}
+
+        {% form 'product', product, id: 'ProductForm' %}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+
+          {%- unless product.has_only_default_variant -%}
+            <div style="display:flex;flex-direction:column;gap:18px;margin-bottom:22px;">
+              {%- for option in product.options_with_values -%}
+                {%- assign opt_down = option.name | downcase -%}
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;">
+                    <span>{{ option.name }}: <strong data-selected-option-label>{{ option.selected_value }}</strong></span>
+                  </div>
+
+                  <div class="option-pills" data-option-group>
+                    {%- for value in option.values -%}
+                      {%- if opt_down == 'color' or opt_down == 'colour' -%}
+                        <button
+                          type="button"
+                          class="swatch-dot {% if option.selected_value == value %}is-selected is-active{% endif %}"
+                          data-option-value="{{ value | escape }}"
+                          title="{{ value | escape }}"
+                          style="background-color:{{ value | downcase | replace: ' ', '' }};"
+                        >
+                          <span class="visually-hidden">{{ value | escape }}</span>
+                        </button>
+                      {%- else -%}
+                        <button
+                          type="button"
+                          class="option-pill {% if option.selected_value == value %}is-selected{% endif %}"
+                          data-option-value="{{ value | escape }}"
+                        >
+                          {{ value | escape }}
+                        </button>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                </div>
+              {%- endfor -%}
+            </div>
+          {%- endunless -%}
+
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+            <div class="availability-pill" data-product-availability>
+              <span class="availability-dot {% unless current_variant.available %}is-out{% endunless %}"></span>
+              <span data-availability-text>
+                {%- if current_variant.available -%}
+                  {{ 'products.product.in_stock' | t }}
+                {%- else -%}
+                  {{ 'products.product.out_of_stock' | t }}
+                {%- endif -%}
+              </span>
+            </div>
+
+            <div class="qty-stepper">
+              <button type="button" data-qty-step="-1" aria-label="Decrease quantity">-</button>
+              <input type="number" name="quantity" value="1" min="1" aria-label="{{ 'products.product.quantity' | t }}">
+              <button type="button" data-qty-step="1" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <button
+              type="submit"
+              class="btn btn-primary btn-full"
+              data-add-to-cart-btn
+              {% unless current_variant.available %}disabled{% endunless %}
+            >
+              {%- if current_variant.available -%}
+                {{ 'products.product.add_to_cart' | t }}
+              {%- else -%}
+                {{ 'products.product.sold_out' | t }}
+              {%- endif -%}
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-outline btn-full"
+              data-buy-now-btn
+              {% unless current_variant.available %}disabled{% endunless %}
+            >
+              {{ 'products.product.buy_now' | t }}
+            </button>
+          </div>
+        {% endform %}
+
+        <div style="padding:16px;border-radius:var(--radius-md);background:var(--color-light-grey);font-size:0.85rem;color:var(--color-text-muted);">
+          {{ section.settings.shipping_note | default: 'Free express shipping on orders over $100. 30-day wear test & free returns.' | escape }}
+        </div>
+      </div>
+    </div>
+
+    {%- comment -%} Below Product: Full Description, Tech Specs & Features {%- endcomment -%}
+    <div style="margin-top:clamp(56px,8vw,96px);padding-top:48px;border-top:1px solid var(--color-border);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;">
+      <div>
+        <h2 class="h4" style="margin-bottom:14px;">Overview</h2>
+        <div style="color:var(--color-text-muted);line-height:1.75;">
+          {{ product.description }}
+        </div>
+      </div>
+
+      <div>
+        <h2 class="h4" style="margin-bottom:14px;">{{ 'products.product.specs' | t }}</h2>
+        <dl style="display:grid;grid-template-columns:auto 1fr;gap:10px 24px;font-size:0.92rem;">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'spec' -%}
+              <dt style="font-weight:600;">{{ block.settings.label | escape }}</dt>
+              <dd style="color:var(--color-text-muted);">{{ block.settings.value | escape }}</dd>
+            {%- endif -%}
+          {%- endfor -%}
+        </dl>
+      </div>
+
+      <div>
+        <h2 class="h4" style="margin-bottom:14px;">{{ 'products.product.features' | t }}</h2>
+        <ul style="display:flex;flex-direction:column;gap:10px;color:var(--color-text-muted);font-size:0.92rem;">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'feature_item' -%}
+              <li>&bull; {{ block.settings.text | escape }}</li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+
+    {%- comment -%} Related Products {%- endcomment -%}
+    {%- if section.settings.show_related -%}
+      <div style="margin-top:clamp(64px,8vw,96px);">
+        <h2 class="h3" style="margin-bottom:28px;">{{ 'products.product.related_products' | t }}</h2>
+        <div class="products-grid-3">
+          {%- assign related_collection = collections['all'] -%}
+          {%- assign shown = 0 -%}
+          {%- for item in related_collection.products -%}
+            {%- if item.id != product.id and shown < 3 -%}
+              {% render 'product-card', product: item %}
+              {%- assign shown = shown | plus: 1 -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} Recently Viewed Products {%- endcomment -%}
+    {%- if section.settings.show_recently_viewed -%}
+      <div style="margin-top:clamp(56px,7vw,84px);" data-recently-viewed-section>
+        <h2 class="h3" style="margin-bottom:28px;">{{ 'products.product.recently_viewed' | t }}</h2>
+        <div class="products-grid-3" data-recently-viewed-grid></div>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <script type="application/json" data-product-variants-json>
+    {{ product.variants | json }}
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Product Main",
+  "settings": [
+    {
+      "type": "text",
+      "id": "shipping_note",
+      "label": "Shipping information note",
+      "default": "Free express shipping on orders over $100. 30-day wear test & free returns."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_related",
+      "label": "Show related products",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_recently_viewed",
+      "label": "Show recently viewed products",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "spec",
+      "name": "Specification",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Weight" },
+        { "type": "text", "id": "value", "label": "Value", "default": "218g (Men's US 9)" }
+      ]
+    },
+    {
+      "type": "feature_item",
+      "name": "Feature bullet",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Feature text", "default": "Nitrogen-infused supercritical midsole" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Main",
+      "blocks": [
+        { "type": "spec", "settings": { "label": "Weight", "value": "218g (US 9)" } },
+        { "type": "spec", "settings": { "label": "Heel-to-Toe Drop", "value": "8mm" } },
+        { "type": "spec", "settings": { "label": "Surface", "value": "Road / Track" } },
+        { "type": "feature_item", "settings": { "text": "Single-layer AeroKnit breathable upper" } },
+        { "type": "feature_item", "settings": { "text": "Full-length carbon propulsion plate" } },
+        { "type": "feature_item", "settings": { "text": "High-abrasion wet/dry micro-grip outsole" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,19 @@
+{%- liquid
+  assign target = product
+  if use_variant
+    assign target = product.selected_or_first_available_variant
+  endif
+  assign price = target.price | default: 18000
+  assign compare_at_price = target.compare_at_price
+-%}
+
+<span class="price-wrap" style="display:inline-flex;align-items:baseline;gap:8px;">
+  <span data-product-price>{{ price | money }}</span>
+  {%- if compare_at_price > price -%}
+    <s data-product-compare-price style="color:var(--color-text-muted);font-size:0.85em;font-weight:400;">
+      {{ compare_at_price | money }}
+    </s>
+  {%- else -%}
+    <s data-product-compare-price style="display:none;color:var(--color-text-muted);font-size:0.85em;font-weight:400;"></s>
+  {%- endif -%}
+</span>

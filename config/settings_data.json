@@ -1,0 +1,48 @@
+{
+  "current": {
+    "color_navy": "#080D20",
+    "color_dark_bg": "#050711",
+    "color_white": "#FFFFFF",
+    "color_light_grey": "#F5F5F5",
+    "color_text_black": "#171717",
+    "color_accent": "#E9F0F5",
+    "type_header_font": "dm_sans_n7",
+    "type_body_font": "inter_n4",
+    "heading_scale": 100,
+    "page_width": 1400,
+    "enable_animations": true,
+    "enable_smooth_scroll": true,
+    "cart_type": "drawer",
+    "free_shipping_threshold": 100,
+    "enable_predictive_search": true,
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {
+          "enabled": true,
+          "text": "FREE SHIPPING ON ORDERS OVER $100",
+          "bg_color": "#050711",
+          "text_color": "#E9F0F5"
+        }
+      },
+      "header": {
+        "type": "header",
+        "settings": {
+          "logo_text": "PACEFORM",
+          "transparent_on_home": true,
+          "sticky_header": true
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+          "brand_name": "PACEFORM",
+          "tagline": "Engineered for movement. Designed for everyday performance.",
+          "show_payment_icons": true,
+          "show_newsletter": true
+        }
+      }
+    },
+    "content_for_index": []
+  }
+}

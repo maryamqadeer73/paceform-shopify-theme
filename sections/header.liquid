@@ -1,0 +1,169 @@
+{%- liquid
+  assign is_home = false
+  if template.name == 'index'
+    assign is_home = true
+  endif
+  assign use_transparent = false
+  if section.settings.transparent_on_home and is_home
+    assign use_transparent = true
+  endif
+-%}
+
+<header
+  class="site-header {% if use_transparent %}is-transparent{% else %}is-solid{% endif %} {% unless section.settings.sticky_header %}is-static{% endunless %}"
+  data-site-header
+  data-transparent="{{ use_transparent }}"
+>
+  <div class="container header-inner">
+    <button
+      type="button"
+      class="header-mobile-toggle"
+      data-open-overlay="#mobile-menu-drawer"
+      aria-label="{{ 'accessibility.menu' | t }}"
+    >
+      {% render 'icon', name: 'menu' %}
+    </button>
+
+    <a href="{{ routes.root_url }}" class="header-logo">
+      {%- if section.settings.logo != blank -%}
+        <img
+          src="{{ section.settings.logo | image_url: width: 320 }}"
+          alt="{{ shop.name | escape }}"
+          width="{{ section.settings.logo.width }}"
+          height="{{ section.settings.logo.height }}"
+        >
+      {%- else -%}
+        <span>{{ section.settings.logo_text | default: shop.name | escape }}</span>
+      {%- endif -%}
+    </a>
+
+    <nav class="header-nav" aria-label="Main navigation">
+      <ul class="header-nav-list">
+        {%- if section.settings.menu != blank -%}
+          {%- for link in section.settings.menu.links -%}
+            <li>
+              <a
+                href="{{ link.url }}"
+                class="header-nav-link {% if link.active %}is-active{% endif %}"
+              >
+                {{ link.title | escape }}
+              </a>
+            </li>
+          {%- endfor -%}
+        {%- else -%}
+          <li><a href="{{ routes.root_url }}" class="header-nav-link {% if template.name == 'index' %}is-active{% endif %}">Home</a></li>
+          <li><a href="{{ routes.all_products_collection_url }}" class="header-nav-link">Shop</a></li>
+          <li><a href="{{ routes.collections_url }}" class="header-nav-link">Products</a></li>
+          <li><a href="#brand-story" class="header-nav-link">About</a></li>
+          <li><a href="/pages/contact" class="header-nav-link">Contact</a></li>
+        {%- endif -%}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button
+        type="button"
+        class="header-icon-btn"
+        data-open-overlay="#search-overlay"
+        aria-label="{{ 'accessibility.search' | t }}"
+      >
+        {% render 'icon', name: 'search' %}
+      </button>
+
+      {%- if shop.customer_accounts_enabled -%}
+        <a
+          href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}"
+          class="header-icon-btn header-account-link"
+          aria-label="{{ 'accessibility.account' | t }}"
+        >
+          {% render 'icon', name: 'account' %}
+        </a>
+      {%- endif -%}
+
+      <button
+        type="button"
+        class="header-icon-btn"
+        data-open-overlay="#cart-drawer"
+        aria-label="{{ 'accessibility.cart' | t }}"
+      >
+        {% render 'icon', name: 'bag' %}
+        <span class="cart-count-badge" data-cart-count data-count="{{ cart.item_count }}">
+          {{ cart.item_count }}
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+
+{%- comment -%} Mobile Navigation Drawer {%- endcomment -%}
+<div id="mobile-menu-drawer" class="drawer-panel drawer-left" role="dialog" aria-modal="true" aria-label="{{ 'accessibility.menu' | t }}" aria-hidden="true">
+  <div class="drawer-header">
+    <span class="header-logo">{{ section.settings.logo_text | default: shop.name | escape }}</span>
+    <button type="button" class="header-icon-btn" data-close-overlay aria-label="{{ 'accessibility.close' | t }}">
+      {% render 'icon', name: 'close' %}
+    </button>
+  </div>
+  <div class="drawer-body">
+    <ul style="display:flex;flex-direction:column;gap:20px;">
+      {%- if section.settings.menu != blank -%}
+        {%- for link in section.settings.menu.links -%}
+          <li>
+            <a href="{{ link.url }}" style="font-family:var(--font-heading);font-size:1.45rem;font-weight:700;">
+              {{ link.title | escape }}
+            </a>
+          </li>
+        {%- endfor -%}
+      {%- else -%}
+        <li><a href="{{ routes.root_url }}" style="font-family:var(--font-heading);font-size:1.45rem;font-weight:700;">Home</a></li>
+        <li><a href="{{ routes.all_products_collection_url }}" style="font-family:var(--font-heading);font-size:1.45rem;font-weight:700;">Shop</a></li>
+        <li><a href="{{ routes.collections_url }}" style="font-family:var(--font-heading);font-size:1.45rem;font-weight:700;">Products</a></li>
+        <li><a href="#brand-story" data-close-overlay style="font-family:var(--font-heading);font-size:1.45rem;font-weight:700;">About</a></li>
+        <li><a href="/pages/contact" style="font-family:var(--font-heading);font-size:1.45rem;font-weight:700;">Contact</a></li>
+      {%- endif -%}
+    </ul>
+  </div>
+  {%- if shop.customer_accounts_enabled -%}
+    <div class="drawer-footer">
+      <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="btn btn-outline btn-full">
+        {% if customer %}{{ 'customer.account.title' | t }}{% else %}{{ 'customer.login.title' | t }}{% endif %}
+      </a>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo text fallback",
+      "default": "PACEFORM"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main navigation menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_header",
+      "label": "Enable sticky header",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_on_home",
+      "label": "Transparent header over homepage hero",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

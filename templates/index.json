@@ -1,0 +1,104 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-cinematic",
+      "settings": {
+        "show_section": true,
+        "eyebrow": "SERIES 01 — CARBON PROPULSION",
+        "heading": "PACE WITHOUT LIMITS.",
+        "description": "Engineered for movement. Designed for everyday performance.",
+        "button_label": "SHOP COLLECTION",
+        "enable_particles": true
+      }
+    },
+    "featured_product": {
+      "type": "featured-product",
+      "settings": {
+        "show_section": true,
+        "eyebrow": "SIGNATURE SILHOUETTE",
+        "button_label": "View Product"
+      }
+    },
+    "three_ways": {
+      "type": "collection-three-ways",
+      "settings": {
+        "show_section": true,
+        "eyebrow": "THE LINEUP",
+        "heading": "THREE WAYS TO RUN."
+      }
+    },
+    "interactive_features": {
+      "type": "interactive-features",
+      "blocks": {
+        "feat_1": {
+          "type": "feature",
+          "settings": {
+            "number": "01",
+            "title": "Breathable upper",
+            "description": "Single-layer engineered monofilament mesh adapts to your foot while maximizing thermal release at high tempo."
+          }
+        },
+        "feat_2": {
+          "type": "feature",
+          "settings": {
+            "number": "02",
+            "title": "Lightweight cushioning",
+            "description": "Nitrogen-infused supercritical foam delivers 84% energy return without adding bulk or sacrificing stability."
+          }
+        },
+        "feat_3": {
+          "type": "feature",
+          "settings": {
+            "number": "03",
+            "title": "Traction outsole",
+            "description": "Micro-lugged high-abrasion rubber geometry grips wet asphalt and track surfaces with zero slip."
+          }
+        }
+      },
+      "block_order": ["feat_1", "feat_2", "feat_3"],
+      "settings": {
+        "show_section": true
+      }
+    },
+    "exploded": {
+      "type": "exploded-construction",
+      "blocks": {
+        "layer_1": { "type": "layer", "settings": { "title": "AeroKnit Upper", "description": "Breathable monofilament weave" } },
+        "layer_2": { "type": "layer", "settings": { "title": "Internal Lock Cage", "description": "Zero-slip midfoot lockdown" } },
+        "layer_3": { "type": "layer", "settings": { "title": "Dual-Density Sockliner", "description": "Anatomical arch contour" } },
+        "layer_4": { "type": "layer", "settings": { "title": "Carbon Propulsion Plate", "description": "Full-length toe-off snap" } },
+        "layer_5": { "type": "layer", "settings": { "title": "Nitrogen Foam Midsole", "description": "Ultralight impact absorption" } },
+        "layer_6": { "type": "layer", "settings": { "title": "Micro-Grip Outsole", "description": "High-abrasion wet/dry traction" } }
+      },
+      "block_order": ["layer_1", "layer_2", "layer_3", "layer_4", "layer_5", "layer_6"],
+      "settings": {
+        "show_section": true,
+        "heading": "SIX LAYERS. ONE SHOE.",
+        "description": "Discover how every component works together, layer by layer."
+      }
+    },
+    "brand_story": {
+      "type": "brand-story",
+      "settings": {
+        "show_section": true,
+        "heading": "BUILT FOR EVERY MOVE."
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "show_section": true,
+        "heading": "STAY IN MOTION."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "featured_product",
+    "three_ways",
+    "interactive_features",
+    "exploded",
+    "brand_story",
+    "newsletter"
+  ]
+}

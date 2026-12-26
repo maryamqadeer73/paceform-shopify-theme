@@ -1,0 +1,126 @@
+<!doctype html>
+<html
+  class="no-js{% if settings.enable_smooth_scroll %} smooth-scroll{% endif %}"
+  lang="{{ request.locale.iso_code }}"
+  data-animations="{{ settings.enable_animations }}"
+>
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_navy }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {%- endunless -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    {% render 'meta-tags' %}
+
+    {{ content_for_header }}
+
+    {%- liquid
+      assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold'
+      assign body_font_medium = settings.type_body_font | font_modify: 'weight', '600'
+    -%}
+
+    <style>
+      {{ settings.type_header_font | font_face: font_display: 'swap' }}
+      {{ settings.type_body_font | font_face: font_display: 'swap' }}
+      {{ body_font_medium | font_face: font_display: 'swap' }}
+      {{ body_font_bold | font_face: font_display: 'swap' }}
+
+      :root {
+        --color-navy: {{ settings.color_navy }};
+        --color-dark-bg: {{ settings.color_dark_bg }};
+        --color-white: {{ settings.color_white }};
+        --color-light-grey: {{ settings.color_light_grey }};
+        --color-text-black: {{ settings.color_text_black }};
+        --color-accent: {{ settings.color_accent }};
+        --font-heading: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
+        --font-body: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+        --heading-scale: {{ settings.heading_scale | divided_by: 100.0 }};
+        --page-width: {{ settings.page_width }}px;
+      }
+    </style>
+
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+
+    <script>
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+      window.PaceformConfig = {
+        moneyFormat: {{ shop.money_format | json }},
+        cartType: {{ settings.cart_type | json }},
+        freeShippingThreshold: {{ settings.free_shipping_threshold | default: 0 | json }},
+        predictiveSearch: {{ settings.enable_predictive_search | json }}
+      };
+    </script>
+    <script src="{{ 'animations.js' | asset_url }}" defer></script>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  </head>
+
+  <body class="template-{{ template.name }}">
+    <a class="skip-to-content" href="#MainContent">{{ 'accessibility.skip_to_text' | t }}</a>
+
+    {% section 'announcement-bar' %}
+    {% section 'header' %}
+
+    <main id="MainContent" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% section 'footer' %}
+
+    {% section 'cart-drawer' %}
+
+    {%- comment -%} Predictive Search Overlay {%- endcomment -%}
+    <div id="search-overlay" class="search-overlay" role="dialog" aria-modal="true" aria-label="{{ 'general.search.search' | t }}" aria-hidden="true">
+      <div class="container">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;">
+          <form action="{{ routes.search_url }}" method="get" role="search" style="flex:1;display:flex;gap:12px;">
+            <input type="hidden" name="type" value="product">
+            <input
+              type="search"
+              name="q"
+              class="newsletter-input"
+              placeholder="{{ 'general.search.placeholder' | t }}"
+              aria-label="{{ 'general.search.search' | t }}"
+              data-predictive-search-input
+              autocomplete="off"
+            >
+            <button type="submit" class="btn btn-primary">{{ 'general.search.submit' | t }}</button>
+          </form>
+          <button type="button" class="header-icon-btn" data-close-overlay aria-label="{{ 'accessibility.close' | t }}">
+            {% render 'icon', name: 'close' %}
+          </button>
+        </div>
+        <div data-predictive-search-results></div>
+      </div>
+    </div>
+
+    {%- comment -%} Quick Shop Modal {%- endcomment -%}
+    <div id="quick-shop-modal" class="modal-dialog" role="dialog" aria-modal="true" aria-label="{{ 'products.product.quick_shop' | t }}" aria-hidden="true">
+      <button type="button" class="header-icon-btn" data-close-overlay aria-label="{{ 'accessibility.close' | t }}" style="position:absolute;top:14px;right:14px;z-index:5;">
+        {% render 'icon', name: 'close' %}
+      </button>
+      <div data-quick-shop-body></div>
+    </div>
+
+    <div class="drawer-backdrop" data-drawer-backdrop></div>
+  </body>
+</html>

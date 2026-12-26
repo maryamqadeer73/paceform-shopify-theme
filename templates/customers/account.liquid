@@ -1,0 +1,43 @@
+<section class="section-pad" style="padding-top:calc(var(--header-height) + 64px);">
+  <div class="container" style="max-width:920px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:36px;">
+      <h1 class="h2">{{ 'customer.account.title' | t }}</h1>
+      <a href="{{ routes.account_logout_url }}" class="btn btn-outline btn-sm">{{ 'customer.account.logout' | t }}</a>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.4fr 0.6fr;gap:40px;">
+      <div>
+        <h2 class="h4" style="margin-bottom:16px;">{{ 'customer.account.orders' | t }}</h2>
+        {%- if customer.orders.size > 0 -%}
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            {%- for order in customer.orders -%}
+              <div style="padding:16px;border:1px solid var(--color-border);border-radius:var(--radius-md);display:flex;justify-content:space-between;">
+                <div>
+                  <a href="{{ order.customer_url }}" style="font-weight:700;">{{ order.name }}</a>
+                  <div style="font-size:0.85rem;color:var(--color-text-muted);">{{ order.created_at | date: '%b %d, %Y' }}</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-weight:700;">{{ order.total_price | money }}</div>
+                  <div style="font-size:0.82rem;color:var(--color-text-muted);">{{ order.financial_status_label }}</div>
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- else -%}
+          <p style="color:var(--color-text-muted);">{{ 'customer.account.no_orders' | t }}</p>
+        {%- endif -%}
+      </div>
+
+      <div>
+        <h2 class="h4" style="margin-bottom:16px;">{{ 'customer.account.details' | t }}</h2>
+        <p style="font-weight:600;">{{ customer.name }}</p>
+        <p style="color:var(--color-text-muted);font-size:0.92rem;">{{ customer.email }}</p>
+        {%- if customer.default_address -%}
+          <div style="margin-top:12px;color:var(--color-text-muted);font-size:0.9rem;">
+            {{ customer.default_address | format_address }}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>

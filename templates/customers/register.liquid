@@ -1,0 +1,15 @@
+<section class="section-pad" style="padding-top:calc(var(--header-height) + 64px);">
+  <div class="container" style="max-width:460px;">
+    <h1 class="h2" style="margin-bottom:28px;">{{ 'customer.register.title' | t }}</h1>
+    {% form 'create_customer' %}
+      {{ form.errors | default_errors }}
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <input type="text" name="customer[first_name]" class="newsletter-input" placeholder="{{ 'customer.register.first_name' | t }}" required>
+        <input type="text" name="customer[last_name]" class="newsletter-input" placeholder="{{ 'customer.register.last_name' | t }}" required>
+        <input type="email" name="customer[email]" class="newsletter-input" placeholder="{{ 'customer.register.email' | t }}" required autocomplete="email">
+        <input type="password" name="customer[password]" class="newsletter-input" placeholder="{{ 'customer.register.password' | t }}" required autocomplete="new-password">
+        <button type="submit" class="btn btn-primary btn-full">{{ 'customer.register.submit' | t }}</button>
+      </div>
+    {% endform %}
+  </div>
+</section>

@@ -1,0 +1,104 @@
+{%- if section.settings.show_section -%}
+  <section
+    class="newsletter-section section-pad"
+    style="background-color:{{ section.settings.bg_color }};"
+  >
+    <div class="container">
+      <div class="newsletter-box reveal-on-scroll">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="eyebrow" style="color:var(--color-text-muted);margin-bottom:12px;">{{ section.settings.eyebrow | escape }}</span>
+        {%- endif -%}
+
+        <h2 class="h2">{{ section.settings.heading | escape }}</h2>
+
+        {%- if section.settings.description != blank -%}
+          <p style="color:var(--color-text-muted);margin-top:14px;">{{ section.settings.description | escape }}</p>
+        {%- endif -%}
+
+        {% form 'customer', class: 'newsletter-form' %}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+
+          {%- if form.posted_successfully? -%}
+            <p style="margin-top:20px;font-weight:600;color:var(--color-navy);" role="status">
+              {{ 'newsletter.success' | t }}
+            </p>
+          {%- endif -%}
+
+          {%- if form.errors -%}
+            <p style="margin-top:16px;color:#dc2626;font-size:0.9rem;">
+              {{ form.errors | default_errors }}
+            </p>
+          {%- endif -%}
+
+          <div class="newsletter-form-row">
+            <label for="NewsletterEmail-{{ section.id }}" class="visually-hidden">{{ 'newsletter.label' | t }}</label>
+            <input
+              id="NewsletterEmail-{{ section.id }}"
+              type="email"
+              name="contact[email]"
+              class="newsletter-input"
+              value="{{ form.email }}"
+              placeholder="{{ 'newsletter.placeholder' | t }}"
+              autocorrect="off"
+              autocapitalize="off"
+              autocomplete="email"
+              required
+            >
+            <button type="submit" class="btn btn-primary">
+              {{ section.settings.button_label | default: 'Subscribe' | escape }}
+            </button>
+          </div>
+        {% endform %}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_section",
+      "label": "Show section",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#F5F5F5"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "DISPATCH"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "STAY IN MOTION."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Early access to limited colorways, engineering notes, and run club drops."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Subscribe"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

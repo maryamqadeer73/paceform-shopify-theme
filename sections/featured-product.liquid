@@ -1,0 +1,155 @@
+{%- if section.settings.show_section -%}
+  {%- assign product = section.settings.product -%}
+  <section
+    class="featured-showcase section-pad"
+    style="background-color:{{ section.settings.bg_color }};"
+  >
+    <div class="container">
+      <div class="featured-grid">
+        <div class="featured-media-card reveal-on-scroll">
+          {%- if product != blank and product.featured_media != blank -%}
+            <img
+              src="{{ product.featured_media | image_url: width: 1200 }}"
+              alt="{{ product.featured_media.alt | default: product.title | escape }}"
+              loading="lazy"
+            >
+          {%- else -%}
+            <img
+              src="{{ 'shoe-hero-placeholder.svg' | asset_url }}"
+              alt="{{ product.title | default: 'PACEFORM Apex Runner' | escape }}"
+              loading="lazy"
+            >
+          {%- endif -%}
+        </div>
+
+        <div class="featured-info reveal-on-scroll">
+          {%- if section.settings.eyebrow != blank -%}
+            <span class="eyebrow" style="color:var(--color-text-muted);">{{ section.settings.eyebrow | escape }}</span>
+          {%- endif -%}
+
+          <h2 class="h2">
+            {%- if product != blank -%}
+              {{ product.title | escape }}
+            {%- else -%}
+              PACEFORM Apex 01
+            {%- endif -%}
+          </h2>
+
+          <div class="featured-price-row">
+            {%- if product != blank -%}
+              {% render 'price', product: product, use_variant: true %}
+            {%- else -%}
+              <span>$195.00</span>
+            {%- endif -%}
+          </div>
+
+          <p class="featured-description">
+            {%- if product != blank and product.description != blank -%}
+              {{ product.description | strip_html | truncate: 210 }}
+            {%- else -%}
+              Built around a dual-density nitrogen-infused midsole and monofilament engineered mesh for effortless energy return from first stride to final kilometer.
+            {%- endif -%}
+          </p>
+
+          {%- if product != blank -%}
+            {%- for option in product.options_with_values -%}
+              {%- assign opt_down = option.name | downcase -%}
+              {%- if opt_down == 'color' or opt_down == 'colour' -%}
+                <div>
+                  <div style="font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;color:var(--color-text-muted);">
+                    {{ option.name }}: {{ option.selected_value }}
+                  </div>
+                  <div class="swatch-row">
+                    {%- for value in option.values -%}
+                      <span
+                        class="swatch-dot {% if option.selected_value == value %}is-active{% endif %}"
+                        title="{{ value | escape }}"
+                        style="background-color:{{ value | downcase | replace: ' ', '' }};"
+                      ></span>
+                    {%- endfor -%}
+                  </div>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+
+            <div class="availability-pill">
+              <span class="availability-dot {% unless product.available %}is-out{% endunless %}"></span>
+              <span>
+                {%- if product.available -%}
+                  {{ 'products.product.in_stock' | t }}
+                {%- else -%}
+                  {{ 'products.product.out_of_stock' | t }}
+                {%- endif -%}
+              </span>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;">
+              <a href="{{ product.url }}" class="btn btn-primary">
+                <span>{{ section.settings.button_label | default: 'View Product' | escape }}</span>
+                {% render 'icon', name: 'arrow-right' %}
+              </a>
+              {%- if product.available -%}
+                <button type="button" class="btn btn-outline" data-quick-shop-url="{{ product.url }}">
+                  {{ 'products.product.quick_shop' | t }}
+                </button>
+              {%- endif -%}
+            </div>
+          {%- else -%}
+            <div class="availability-pill">
+              <span class="availability-dot"></span>
+              <span>{{ 'products.product.in_stock' | t }}</span>
+            </div>
+            <div>
+              <a href="{{ routes.all_products_collection_url }}" class="btn btn-primary">
+                <span>{{ section.settings.button_label | default: 'View Product' | escape }}</span>
+                {% render 'icon', name: 'arrow-right' %}
+              </a>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Featured Product Showcase",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_section",
+      "label": "Show section",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "SIGNATURE SILHOUETTE"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Featured product"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "View Product"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Product Showcase"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,16 @@
+<section class="section-pad" style="padding-top:calc(var(--header-height) + 64px);">
+  <div class="container" style="max-width:460px;">
+    <h1 class="h2" style="margin-bottom:28px;">{{ 'customer.login.title' | t }}</h1>
+    {% form 'customer_login' %}
+      {{ form.errors | default_errors }}
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <input type="email" name="customer[email]" class="newsletter-input" placeholder="{{ 'customer.login.email' | t }}" required autocomplete="email">
+        <input type="password" name="customer[password]" class="newsletter-input" placeholder="{{ 'customer.login.password' | t }}" required autocomplete="current-password">
+        <button type="submit" class="btn btn-primary btn-full">{{ 'customer.login.submit' | t }}</button>
+      </div>
+    {% endform %}
+    <div style="margin-top:24px;text-align:center;font-size:0.9rem;">
+      <a href="{{ routes.account_register_url }}" style="text-decoration:underline;">{{ 'customer.login.create_account' | t }}</a>
+    </div>
+  </div>
+</section>

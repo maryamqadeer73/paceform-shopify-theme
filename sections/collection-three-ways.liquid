@@ -1,0 +1,99 @@
+{%- if section.settings.show_section -%}
+  {%- assign collection = section.settings.collection -%}
+  <section
+    class="collection-three-ways section-pad"
+    style="background-color:{{ section.settings.bg_color }};"
+  >
+    <div class="container">
+      <div class="section-header-split reveal-on-scroll">
+        <div>
+          {%- if section.settings.eyebrow != blank -%}
+            <span class="eyebrow" style="color:var(--color-text-muted);margin-bottom:12px;">{{ section.settings.eyebrow | escape }}</span>
+          {%- endif -%}
+          <h2 class="h2">{{ section.settings.heading | escape }}</h2>
+        </div>
+
+        {%- if collection != blank -%}
+          <a href="{{ collection.url }}" class="btn btn-outline btn-sm">
+            <span>View All</span>
+            {% render 'icon', name: 'arrow-right' %}
+          </a>
+        {%- endif -%}
+      </div>
+
+      <div class="products-grid-3">
+        {%- if collection != blank and collection.products_count > 0 -%}
+          {%- for product in collection.products limit: 3 -%}
+            {% render 'product-card', product: product, circle_bg: section.settings.circle_bg %}
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..3) -%}
+            <article class="product-card reveal-on-scroll">
+              <div class="product-card-media">
+                <div class="product-card-circle-bg"></div>
+                <img class="product-card-img" src="{{ 'shoe-hero-placeholder.svg' | asset_url }}" alt="PACEFORM Runner 0{{ i }}" loading="lazy">
+              </div>
+              <div class="product-card-meta">
+                <span class="product-card-color">
+                  {%- if i == 1 -%}Midnight Navy{%- elsif i == 2 -%}Glacier White{%- else -%}Carbon Slate{%- endif -%}
+                </span>
+                <div class="product-card-bottom">
+                  <a href="{{ routes.all_products_collection_url }}" class="product-card-title">PACEFORM Runner 0{{ i }}</a>
+                  <span class="product-card-price">$185.00</span>
+                </div>
+              </div>
+            </article>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Three Ways To Run",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_section",
+      "label": "Show section",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#F5F5F5"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "THE LINEUP"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "THREE WAYS TO RUN."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "color_background",
+      "id": "circle_bg",
+      "label": "Circle background gradient",
+      "default": "radial-gradient(circle, #E9F0F5 0%, #F0F4F8 100%)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Three Ways To Run"
+    }
+  ]
+}
+{% endschema %}

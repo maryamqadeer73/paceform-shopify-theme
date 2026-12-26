@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="shoeBody" x1="120" y1="120" x2="680" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E9F0F5"/>
+      <stop offset="55%" stop-color="#9FB1C8"/>
+      <stop offset="100%" stop-color="#1E2B4D"/>
+    </linearGradient>
+    <linearGradient id="soleGrad" x1="100" y1="320" x2="710" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="410" cy="422" rx="285" ry="26" fill="rgba(5,7,17,0.35)"/>
+  <path d="M126 306 C100 282, 114 218, 174 190 C218 170, 266 206, 314 232 C370 262, 424 238, 494 216 C566 194, 650 236, 688 292 C706 318, 694 344, 656 350 L164 344 C138 342, 134 322, 126 306 Z" fill="url(#shoeBody)"/>
+  <path d="M118 332 C118 318, 140 314, 178 320 C310 342, 512 340, 676 316 C704 312, 712 336, 694 358 C672 384, 578 396, 412 396 C244 396, 132 376, 118 332 Z" fill="url(#soleGrad)"/>
+  <path d="M294 226 L362 192 L386 208 L322 242 Z" fill="#080D20" opacity="0.65"/>
+  <path d="M342 252 L428 214 L452 228 L368 268 Z" fill="#080D20" opacity="0.45"/>
+</svg>
